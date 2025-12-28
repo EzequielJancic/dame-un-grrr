@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dame un Grrrr</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Impact, Arial Black, sans-serif;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        120deg,
+        #ff0080,
+        #7928ca,
+        #2afadf,
+        #00ff87,
+        #ffe53b
+      );
+      background-size: 600% 600%;
+      animation: bgMove 12s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #text {
+      position: absolute;
+      color: white;
+      font-size: 6vw;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.4);
+      transition: opacity 0.3s ease;
+    }
+
+    .grrr-anim {
+      animation: zoomRotate 1.8s ease-out forwards;
+    }
+
+    @keyframes zoomRotate {
+      0% {
+        transform: scale(0.2) rotate(0deg);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.4) rotate(var(--angle));
+        opacity: 1;
+      }
+    }
+
+    button {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 20px 40px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: black;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="text">Dame un Grrrr</div>
+  <button id="btn">¿Un qué?</button>
+
+  <script>
+    const text = document.getElementById("text");
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", () => {
+      // Ocultar texto
+      text.style.opacity = 0;
+
+      setTimeout(() => {
+        // Cambiar texto
+        text.textContent = "un grrr";
+
+        // Ángulo aleatorio
+        const angle = Math.floor(Math.random() * 60 - 30);
+        text.style.setProperty("--angle", angle + "deg");
+
+        // Reset animación
+        text.classList.remove("grrr-anim");
+        void text.offsetWidth;
+        text.classList.add("grrr-anim");
+
+        // Mostrar
+        text.style.opacity = 1;
+      }, 300);
+
+      // Mover botón a lugar aleatorio
+      const x = Math.random() * 80;
+      const y = Math.random() * 80;
+
+      btn.style.left = x + "%";
+      btn.style.top = y + "%";
+      btn.style.bottom = "auto";
+      btn.style.transform = "translate(-50%, -50%)";
+    });
+  </script>
+
+</body>
+</html>
